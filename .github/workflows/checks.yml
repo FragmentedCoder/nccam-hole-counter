@@ -1,0 +1,47 @@
+# Builds the app on a Windows runner and checks its counts on every upload.
+# The job in tests/sample is invented. The checks against the customer's real
+# result sheets can only be run locally (see README.md).
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# The runner only needs to read the code.
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-check:
+    name: Build and check
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      # v6.0.3 or newer is required: this repository uses SHA-256 commit ids.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build
+        shell: cmd
+        run: call build.cmd
+
+      - name: Check the hole counts
+        shell: cmd
+        run: build\HoleCounterCheck.exe tests\sample tests\sample-expected.txt
+
+      - name: Draw the panel picture and the hole list
+        shell: cmd
+        run: build\RenderTest.exe tests\sample 123x456 build\render 3
+
+      - name: Save the program
+        uses: actions/upload-artifact@v7
+        with:
+          name: NCCAM Hole Counter
+          path: dist/NCCAM Hole Counter.exe
+          if-no-files-found: error

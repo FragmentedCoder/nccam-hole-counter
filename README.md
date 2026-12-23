@@ -1,5 +1,7 @@
 # NCCAM Hole Counter
 
+[![Checks](https://github.com/FragmentedCoder/nccam-hole-counter/actions/workflows/checks.yml/badge.svg)](https://github.com/FragmentedCoder/nccam-hole-counter/actions/workflows/checks.yml)
+
 A small Windows program that replaces the hole count of **NC-CAM 6** (FASTechnologies).
 It reads the NC drill and mill programs (`123x456-b-601`, `234x567-f-a1`, …) and lists
 the holes per tool and hole size, like NC-CAM did, with a picture of the panel.
@@ -7,6 +9,8 @@ the holes per tool and hole size, like NC-CAM did, with a picture of the panel.
 ## Installing
 
 Copy **`dist\NCCAM Hole Counter.exe`** to the PC (any folder, a USB stick or a network share).
+If you don't have the file, run `build.cmd`, or sign in to GitHub, open the newest green run under
+**Actions → Checks** and download *NCCAM Hole Counter* at the bottom of the page.
 Nothing to install: it runs on Windows 10 and 11, which already include the
 .NET Framework 4.8 it needs.
 
@@ -60,6 +64,17 @@ Run `build\HoleCounterCheck.exe ..\Jobs tests\expected.txt` to repeat the check.
 The job files, result sheets and `expected.txt` belong to the customer and are not part of this repository;
 the check needs a copy of them in a `Jobs` folder next to this one.
 
+### Automatic checks on GitHub
+
+Every upload is built and checked on a Windows runner (`.github\workflows\checks.yml`), using the
+invented job in `tests\sample`. The expected numbers in `tests\sample-expected.txt` were worked out
+by hand and cover step and repeat, turned and mirrored copies, drilled text, check holes, stops,
+milling, inch programs, revisions and warnings. To run the same check on your own PC:
+
+```
+build\HoleCounterCheck.exe tests\sample tests\sample-expected.txt
+```
+
 ## Things to know
 
 - **The letter `A` in drilled text is a best guess.** Revision texts such as `123X04562601A1,*`
@@ -81,4 +96,5 @@ Run `build.cmd`. It uses the C# compiler that is part of Windows
 | `src\TextFont.cs` | NC-CAM's drilled-text font |
 | `src\Jobs.cs`, `src\Report.cs` | Job grouping, hole list, CSV and printing |
 | `src\PanelView.cs`, `src\MainForm.cs` | Panel picture and main window |
-| `tests\expected.txt` | The result-sheet numbers used by `HoleCounterCheck.exe` |
+| `tests\Check.cs` | `HoleCounterCheck.exe`, which compares the counts with a list of expected numbers |
+| `tests\sample`, `tests\sample-expected.txt` | The invented job and its hand-worked numbers |

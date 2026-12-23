@@ -1,0 +1,85 @@
+# Expected results for the invented programs in tests\sample.
+# Every number was worked out by hand from the NC code, NOT copied from the program's output,
+# so do not "fix" a failing line by pasting in the new result. The jobs are made up.
+#
+#   <file> <tool> <hits> <check holes> <text holes>     one tool of a program
+#   <file> TOTAL <hits>                                  all hits of a program
+#   <file> HOLE <tool> <x> <y>                           a hole at this position (mm)
+#   <file> DIA <tool> <mm>                               tool diameter
+#   <file> DEPTH <tool> <mm>                             depth from M18Z
+#   <file> STOPS <tool> <hits>,<hits>,...                hits before / after each M06 or M09
+#   <file> ROUT <tool+comp> <cuts> <length mm>           milling
+#   <file> WARNINGS <n>                                  number of warnings
+#   <file> SKIPPED                                       recognised as not an NC program
+#   JOB <job> <program> <program> ...                    programs in the job view (newest revisions)
+#   SIZE <job> <mm> <hits>                               job total for one hole size
+
+# ---- Drill program: step and repeat, turned and mirrored copies, text, check holes, stop, depth
+123x456-b-601 T01 5 0 0
+123x456-b-601 STOPS T01 3,2
+# 3 holes x (1 original + 4 copies) + 1 check hole; the bare M02 drills nothing
+123x456-b-601 T02 16 1 0
+# copy 1, offset 0,100
+123x456-b-601 HOLE T02 110 160
+# copy 2, offsets add up to 200,400; M70M80 turns (x,y) into (y,-x)
+123x456-b-601 HOLE T02 250 300
+123x456-b-601 HOLE T02 260 290
+# copy 3, offsets add up to 300,450; M70M90 turns (x,y) into (-y,x)
+123x456-b-601 HOLE T02 250 550
+123x456-b-601 HOLE T02 240 560
+# copy 4, offsets add up to 500,600; M80M90 turns (x,y) into (-x,-y)
+123x456-b-601 HOLE T02 400 550
+123x456-b-601 HOLE T02 390 540
+# 2 x 3 + 1 single + 153 in the text + 1 check hole
+# text: 1=10 2=12 3=12 X=13 0=14 4=14 5=14 6=14 2=12 6=14 0=14 1=10, comma and * = 0
+123x456-b-601 T03 161 1 153
+123x456-b-601 HOLE T03 105 460
+# first hole of the text is on its anchor; the last 1 ends 58 columns of 0.96 mm further on
+123x456-b-601 HOLE T03 350 598
+123x456-b-601 HOLE T03 405.68 598
+# 4 corner holes + 2 check holes
+123x456-b-601 T04 6 2 0
+123x456-b-601 DEPTH T04 0.56
+123x456-b-601 TOTAL 188
+123x456-b-601 WARNINGS 0
+
+# ---- Revision A1: its text holds the letter A, whose 16 holes are still a guess.
+# When the A is confirmed, correct the A in src\TextFont.cs and the 208 / 211 / 255 here (and the 0.800 total below).
+# 153 + A=16 1=10 comma=0 3=12 -=3 8=14
+123x456-b-a1 T01 211 1 208
+123x456-b-a1 T02 5 1 0
+# 7=10 8=14 9=14, and 1 check hole
+123x456-b-a1 T03 39 1 38
+123x456-b-a1 TOTAL 255
+123x456-b-a1 WARNINGS 1
+
+# ---- Milling program: 2 x 3 holes + 1 check hole; X375Y009 has no decimal point
+123x456-f-601 T02 7 1 0
+123x456-f-601 HOLE T02 375 9
+# a 40 x 30 rectangle, cut twice
+123x456-f-601 ROUT T0303 2 280
+# a quarter circle of radius 10 (15.7) + 20
+123x456-f-601 ROUT T0304 1 35.7
+123x456-f-601 TOTAL 7
+123x456-f-601 WARNINGS 0
+
+# ---- Codes the app does not support must give a warning, never a silent miscount
+123x457-b-602 TOTAL 3
+123x457-b-602 WARNINGS 4
+
+# ---- Inch program without decimal points, repeated holes (R3) and incremental moves (G91)
+123x458-b-603 T01 5 0 0
+123x458-b-603 DIA T01 1.016
+123x458-b-603 HOLE T01 31.75 50.8
+123x458-b-603 HOLE T01 39.37 50.8
+123x458-b-603 T02 2 0 0
+123x458-b-603 HOLE T02 64.77 76.2
+123x458-b-603 HOLE T02 254 254
+
+not-a-program.txt SKIPPED
+
+# ---- Job view: revision A1 replaces 601, the milling program is included
+JOB 123x456 B-A1 F-601
+SIZE 123x456 0.800 211
+SIZE 123x456 1.100 5
+SIZE 123x456 2.400 7
