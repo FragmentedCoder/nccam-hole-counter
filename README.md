@@ -1,6 +1,11 @@
 # NCCAM Hole Counter
 
 [![Checks](https://github.com/FragmentedCoder/nccam-hole-counter/actions/workflows/checks.yml/badge.svg)](https://github.com/FragmentedCoder/nccam-hole-counter/actions/workflows/checks.yml)
+[![CodeQL](https://github.com/FragmentedCoder/nccam-hole-counter/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/FragmentedCoder/nccam-hole-counter/actions/workflows/github-code-scanning/codeql)
+[![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#installing)
+[![.NET Framework 4.8](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4)](#building-from-source)
+[![C# 5](https://img.shields.io/badge/C%23-5-512BD4)](#building-from-source)
+[![Reads Excellon NC programs](https://img.shields.io/badge/reads-Excellon%20NC-555555)](#how-the-holes-are-counted)
 
 A small Windows program that replaces the hole count of **NC-CAM 6** (FASTechnologies).
 It reads the NC drill and mill programs (`123x456-b-601`, `234x567-f-a1`, …) and lists
