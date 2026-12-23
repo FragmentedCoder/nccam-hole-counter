@@ -1,0 +1,22 @@
+# Built files - recreate them with build.cmd
+/build/
+/dist/
+
+# Customer material - must never be uploaded
+/Jobs/
+/Result Sheets/
+/NCCAM/
+*.FAS
+*.hp
+/tests/expected.txt
+
+# Output from the program
+*.csv
+*.pdf
+
+# Editor and Windows files
+.vs/
+.vscode/
+*.user
+Thumbs.db
+desktop.ini
